@@ -44,8 +44,12 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument(
         "--out",
         type=str,
-        default="tests",
-        help="Directory to write the generated test file into (default: ./tests).",
+        default=None,
+        help=(
+            "Directory to write the generated test file into. Defaults to a "
+            "'tests' directory next to the analyzed source file "
+            "(e.g. examples/tests/ for examples/calculator.py)."
+        ),
     )
     parser.add_argument(
         "--overwrite",
@@ -92,6 +96,8 @@ def _print_generation_summary(result: GenerationResult) -> None:
     print(f"  Tests generated      : {stats.tests_generated}")
     print(f"    baseline + branch  : {stats.branch_cases_generated}")
     print(f"    exception cases    : {stats.exception_cases_generated}")
+    if stats.duplicate_tests_skipped:
+        print(f"  Duplicate tests skipped: {stats.duplicate_tests_skipped}")
     if stats.warnings:
         print(f"  Warnings ({len(stats.warnings)}):")
         for warning in stats.warnings:
@@ -132,7 +138,9 @@ def run(argv: list[str]) -> int:
 
     try:
         generation: GenerationResult = generate_tests(
-            analysis.module, output_dir=Path(args.out), overwrite=args.overwrite
+            analysis.module,
+            output_dir=Path(args.out) if args.out else None,
+            overwrite=args.overwrite,
         )
     except TestFileAlreadyExistsError as exc:
         print(f"error: {exc}", file=sys.stderr)
