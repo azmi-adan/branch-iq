@@ -18,10 +18,20 @@
   "contributes": {
     "commands": [
       {
-        "command": "branch-iq.helloWorld",
-        "title": "Hello World"
+        "command": "branch-iq.generateTests",
+        "title": "BranchIQ: Generate Tests"
       }
-    ]
+    ],
+    "menus": {
+        "explorer/context": [
+            {
+                "when": "resourceExtname == .py",
+                "command": "branch-iq.generateTests",
+                "group": "navigation"
+            }
+        ]
+    }
+
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
