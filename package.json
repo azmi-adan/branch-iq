@@ -3,6 +3,10 @@
   "displayName": "BranchIQ",
   "description": "Intelligent Python test generation based on code branches and execution paths.",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azmi-adan/branch-iq.git"
+  },
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -34,16 +38,17 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.125.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
-    "typescript-eslint": "^8.61.1",
-    "eslint": "^10.5.0",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^3.9.2",
     "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
     "npm-run-all": "^4.1.5",
     "typescript": "^6.0.3",
-    "@vscode/test-cli": "^0.0.15",
-    "@vscode/test-electron": "^3.0.0"
+    "typescript-eslint": "^8.61.1"
   },
   "overrides": {
     "diff": "^8.0.4",
