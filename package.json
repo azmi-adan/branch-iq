@@ -4,6 +4,7 @@
   "description": "Intelligent Python test generation based on code branches and execution paths.",
   "icon": "icon.png",
   "version": "0.0.1",
+  "publisher": "azmi-adan",
   "repository": {
     "type": "git",
     "url": "https://github.com/azmi-adan/branch-iq.git"

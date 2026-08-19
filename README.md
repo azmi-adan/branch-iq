@@ -1,4 +1,9 @@
 # BranchIQ
+## Demo
+
+See BranchIQ in action:
+
+[▶️ Watch the BranchIQ Demo](media/demo.gif)
 
 BranchIQ is a VS Code extension that analyzes a Python file's structure and
 control-flow branches and generates a real [pytest](https://docs.pytest.org/)
