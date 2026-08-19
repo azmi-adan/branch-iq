@@ -1,4 +1,4 @@
-\# BranchIQ
+# BranchIQ
 
 BranchIQ is a VS Code extension that analyzes a Python file's structure and
 control-flow branches and generates a real [pytest](https://docs.pytest.org/)
@@ -61,88 +61,107 @@ engine/main.py
         │
         ▼
 tests/test_<filename>.py
-Requirements
-Python 3.10+ available on your system as python3, python, or through
-the interpreter selected by the
-Python extension.
-pytest installed in the Python
-environment used to run the generated tests.
+```
+
+## Requirements
+
+- Python 3.10+ available on your system as `python3`, `python`, or through
+  the interpreter selected by the
+  [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+- [pytest](https://pypi.org/project/pytest/) installed in the Python
+  environment used to run the generated tests.
 
 BranchIQ can generate tests without pytest installed, but pytest is required
 to execute them.
 
 No API keys, accounts, or paid services are required.
 
-Installation
-From a .vsix file
+## Installation
 
-Once a .vsix package has been created:
+### From a `.vsix` file
 
-Open VS Code.
-Open the Extensions view.
-Click the ... menu.
-Select Install from VSIX...
-Select the branch-iq-<version>.vsix file.
-From the Marketplace
+Once a `.vsix` package has been created:
 
-Once published, search for BranchIQ in the VS Code Extensions view.
+1. Open VS Code.
+2. Open the Extensions view.
+3. Click the `...` menu.
+4. Select **Install from VSIX...**
+5. Select the `branch-iq-<version>.vsix` file.
 
-Usage
-Open a Python project in VS Code.
-Open or right-click a .py file.
-Run BranchIQ: Generate Tests.
+### From the Marketplace
+
+Once published, search for **BranchIQ** in the VS Code Extensions view.
+
+## Usage
+
+1. Open a Python project in VS Code.
+2. Open or right-click a `.py` file.
+3. Run **BranchIQ: Generate Tests**.
 
 You can run the command either by:
 
-Right-clicking the Python file in the Explorer and selecting
-BranchIQ: Generate Tests, or
-Opening the Command Palette with Ctrl+Shift+P and searching for
-BranchIQ: Generate Tests.
+- Right-clicking the Python file in the Explorer and selecting
+  **BranchIQ: Generate Tests**, or
+- Opening the Command Palette with `Ctrl+Shift+P` and searching for
+  **BranchIQ: Generate Tests**.
 
-BranchIQ analyzes the file, generates a pytest file in a tests/ directory,
+BranchIQ analyzes the file, generates a pytest file in a `tests/` directory,
 and opens the generated file.
 
 Review generated tests before relying on them, especially anything marked
-# TODO or @pytest.mark.skip.
+`# TODO` or `@pytest.mark.skip`.
 
 Run generated tests with:
 
+```bash
 python -m pytest path/to/tests/test_yourfile.py -v
-Example
+```
+
+### Example
 
 Starting project:
 
+```text
 myproject/
 └── calculator.py
+```
 
-Right-click calculator.py and select:
+Right-click `calculator.py` and select:
 
+```
 BranchIQ: Generate Tests
+```
 
 BranchIQ generates:
 
+```text
 myproject/
 ├── calculator.py
 └── tests/
     └── test_calculator.py
-Current limitations
+```
+
+## Current limitations
 
 BranchIQ V1 has several intentional limitations:
 
-Instance methods: Methods requiring construction of an object with
-non-trivial constructor arguments may be skipped. Static methods and class
-methods are supported.
-Complex conditions: Only certain simple, deterministic conditions are
-solved automatically. Compound conditions such as
-if a > 0 and b < 0 may generate a skipped test scaffold instead of a
-guessed input.
-Control-flow visualization: A graphical control-flow visualization is
-not currently included.
-Python only: BranchIQ currently analyzes Python source files.
-No symbolic execution: BranchIQ intentionally does not attempt to solve
-arbitrary logical expressions. It uses a fixed set of recognizable patterns
-so it does not fabricate inputs or expected results.
-Architecture
+- **Instance methods**: Methods requiring construction of an object with
+  non-trivial constructor arguments may be skipped. Static methods and class
+  methods are supported.
+- **Complex conditions**: Only certain simple, deterministic conditions are
+  solved automatically. Compound conditions such as
+  `if a > 0 and b < 0` may generate a skipped test scaffold instead of a
+  guessed input.
+- **Control-flow visualization**: A graphical control-flow visualization is
+  not currently included.
+- **Python only**: BranchIQ currently analyzes Python source files.
+- **No symbolic execution**: BranchIQ intentionally does not attempt to solve
+  arbitrary logical expressions. It uses a fixed set of recognizable patterns
+  so it does not fabricate inputs or expected results.
+
+## Architecture
+
+```text
 branch-iq/
 ├── src/
 │   └── extension.ts
@@ -172,115 +191,138 @@ branch-iq/
 │   Production build configuration
 │
 └── README.md
+```
 
 The Python engine has no dependency on VS Code and can also be run directly
 from the terminal:
 
+```bash
 python3 engine/main.py examples/calculator.py
+```
 
 Generated tests can then be executed with:
 
+```bash
 python3 -m pytest examples/tests/test_calculator.py -v
+```
 
 The TypeScript extension does not contain the analysis logic. It acts as the
 user-facing layer that locates and runs the Python engine.
 
-Development
+## Development
 
 Clone the repository:
 
+```bash
 git clone https://github.com/azmi-adan/branch-iq.git
 cd branch-iq
+```
 
 Install dependencies:
 
+```bash
 npm install
+```
 
 Compile the extension:
 
+```bash
 npm run compile
+```
 
 Run the development build:
 
+```bash
 npm run watch
+```
 
 Type-check the project:
 
+```bash
 npm run typecheck
+```
 
-You can press F5 in VS Code to launch an Extension Development Host with
+You can press `F5` in VS Code to launch an Extension Development Host with
 BranchIQ loaded for manual testing.
 
-Packaging
+## Packaging
 
 The VS Code Extension Manager
-@vscode/vsce is included as a
+[`@vscode/vsce`](https://www.npmjs.com/package/@vscode/vsce) is included as a
 development dependency.
 
 From the project root:
 
+```bash
 npm install
 npx @vscode/vsce package
+```
 
-This runs the vscode:prepublish script, which performs the production
+This runs the `vscode:prepublish` script, which performs the production
 build.
 
 A package such as the following will be created:
 
+```
 branch-iq-0.0.1.vsix
+```
 
 The packaged extension includes the Python engine and compiled extension
 files required at runtime.
 
-Build-time files such as node_modules/ and source files excluded by
-.vscodeignore are not included in the final VSIX package.
+Build-time files such as `node_modules/` and source files excluded by
+`.vscodeignore` are not included in the final VSIX package.
 
-Publishing
+## Publishing
 
 To publish BranchIQ to the VS Code Marketplace:
 
-Create a Marketplace publisher.
-Configure the publisher ID in package.json.
-Create a Personal Access Token through Azure DevOps.
-Authenticate with vsce.
-Publish the extension.
+1. Create a Marketplace publisher.
+2. Configure the publisher ID in `package.json`.
+3. Create a Personal Access Token through Azure DevOps.
+4. Authenticate with `vsce`.
+5. Publish the extension.
 
 The repository is:
 
-https://github.com/azmi-adan/branch-iq
+<https://github.com/azmi-adan/branch-iq>
 
 The Marketplace publishing process is separate from the GitHub repository.
 
-Icon
+## Icon
 
 For Marketplace publishing, add a square PNG icon named:
 
+```
 icon.png
+```
 
 Place it in the project root:
 
+```text
 branch-iq/
 ├── icon.png
 ├── package.json
 ├── README.md
 └── ...
+```
 
 A 128×128 or larger square PNG is recommended.
 
-Contributing
+## Contributing
 
 Issues and contributions are welcome.
 
 Repository:
 
-https://github.com/azmi-adan/branch-iq
+<https://github.com/azmi-adan/branch-iq>
 
 Issues:
 
-https://github.com/azmi-adan/branch-iq/issues
+<https://github.com/azmi-adan/branch-iq/issues>
 
-License
+## License
 
 MIT License.
 
-See LICENSE for the full license text.
+See [LICENSE](./LICENSE) for the full license text.
