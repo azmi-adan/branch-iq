@@ -2,6 +2,7 @@
   "name": "branch-iq",
   "displayName": "BranchIQ",
   "description": "Intelligent Python test generation based on code branches and execution paths.",
+  "icon": "icon.png",
   "version": "0.0.1",
   "repository": {
     "type": "git",
